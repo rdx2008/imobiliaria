@@ -6,6 +6,7 @@ use App\Http\Controllers\App\AlertController;
 use App\Http\Controllers\App\InboxController;
 use App\Http\Controllers\App\WhatsAppSettingsController;
 use App\Http\Controllers\App\DashboardController;
+use App\Http\Controllers\App\DealController;
 use App\Http\Controllers\App\DistributionRuleController;
 use App\Http\Controllers\App\LeadController;
 use App\Http\Controllers\App\LeadDealController;
@@ -158,6 +159,18 @@ Route::prefix('app')->name('app.')->middleware(['auth', 'tenant', 'mfa'])->group
         Route::patch('/leads/{lead}/visitas/{visit}', [LeadDealController::class, 'updateVisit'])->name('leads.visits.update');
         Route::patch('/leads/{lead}/propostas/{proposal}', [LeadDealController::class, 'updateProposal'])->name('leads.proposals.update');
     });
+
+    // Comissões do próprio usuário (qualquer papel; nunca as de outra pessoa).
+    Route::get('/comissoes', [DealController::class, 'mine'])->name('commissions.mine');
+
+    // Negócios: gestão e financeiro veem; só dono e gestor alteram valores e divisão.
+    Route::middleware('role:owner,manager,finance')->group(function () {
+        Route::get('/negocios', [DealController::class, 'index'])->name('deals.index');
+        Route::get('/negocios/{deal}', [DealController::class, 'show'])->name('deals.show');
+        Route::patch('/negocios/{deal}/situacao', [DealController::class, 'transition'])->middleware('throttle:sensitive')->name('deals.transition');
+    });
+    Route::put('/negocios/{deal}', [DealController::class, 'update'])
+        ->middleware(['role:owner,manager', 'throttle:sensitive'])->name('deals.update');
 
     // Agenda e tarefas: a TaskPolicy devolve 404 para tarefa de outro corretor.
     Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');

@@ -124,7 +124,7 @@ Sprint 1.3, ficou para depois:
 
 Sprint 1.2, ficou para depois:
 - **Google Calendar** (precisa de credenciais OAuth do Google) e confirmação de visita por template de WhatsApp (o template existe; o envio automático não).
-- Negócios fechados com divisão de comissão (`deals`, `commission_splits`).
+- Negócios e comissões feitos. Falta: regra padrão de divisão por imobiliária (hoje o negócio nasce 100% com a imobiliária), negócio sem proposta e repasse financeiro (Fase 2).
 
 Sprint 1.1, ficou para depois:
 - Busca com **Meilisearch** (hoje a busca é SQL com bindings) e **mapa** com PostGIS (hoje latitude e longitude decimais).

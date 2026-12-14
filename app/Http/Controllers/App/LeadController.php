@@ -219,6 +219,9 @@ class LeadController extends Controller
             'lostReasons' => LostReason::orderBy('position')->get(),
             'properties' => Property::whereIn('status', ['available', 'reserved'])->orderBy('code')->get(['id', 'uuid', 'code', 'title']),
             'matches' => $this->matches($lead),
+            'deal' => $deal = \App\Models\Deal::where('lead_id', $lead->id)->latest('id')->first(),
+            // Corretor vê só a própria parte; a divisão completa fica na tela de negócios.
+            'myCommission' => $deal ? \App\Models\CommissionSplit::where('deal_id', $deal->id)->where('user_id', auth()->id())->sum('amount_cents') : null,
         ]);
     }
 

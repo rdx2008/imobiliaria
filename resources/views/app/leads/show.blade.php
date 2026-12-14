@@ -299,6 +299,13 @@
                     <div class="card">
                         <div class="card-header border-0 pb-0"><h4 class="card-title">Propostas</h4></div>
                         <div class="card-body">
+                            @if ($deal)
+                                <div class="alert alert-{{ $deal->statusBadge() }} light py-2">
+                                    <strong>Negócio fechado:</strong> {{ Money::format($deal->amount_cents) }} · {{ $deal->statusLabel() }}
+                                    @if ($myCommission)<br>Sua comissão: <strong>{{ Money::format((int) $myCommission) }}</strong>@endif
+                                    @if ($isManager)<br><a href="{{ route('app.deals.show', $deal) }}">Ver valores e divisão da comissão</a>@endif
+                                </div>
+                            @endif
                             @forelse ($lead->proposals as $proposal)
                                 <div class="border-bottom pb-2 mb-2">
                                     <div class="d-flex justify-content-between">

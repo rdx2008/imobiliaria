@@ -41,6 +41,20 @@
                     <span class="nav-text">Pessoas</span>
                 </a>
             </li>
+            @if ($currentMembership->hasRole(\App\Enums\Role::Owner, \App\Enums\Role::Manager, \App\Enums\Role::Finance))
+                <li class="{{ request()->routeIs('app.deals.*') ? 'mm-active' : '' }}">
+                    <a class="ai-icon" href="{{ route('app.deals.index') }}">
+                        <i class="flaticon-381-price-tag"></i>
+                        <span class="nav-text">Negócios</span>
+                    </a>
+                </li>
+            @endif
+            <li class="{{ request()->routeIs('app.commissions.*') ? 'mm-active' : '' }}">
+                <a class="ai-icon" href="{{ route('app.commissions.mine') }}">
+                    <i class="flaticon-381-percentage"></i>
+                    <span class="nav-text">Minhas comissões</span>
+                </a>
+            </li>
             @if ($canManageTeam)
                 <li class="{{ request()->routeIs('app.management.*') ? 'mm-active' : '' }}">
                     <a class="ai-icon" href="{{ route('app.management.dashboard') }}">

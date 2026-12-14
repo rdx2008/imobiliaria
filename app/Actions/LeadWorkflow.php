@@ -542,6 +542,8 @@ class LeadWorkflow
             $property->status_changed_at = now();
             $property->save();
         }
+
+        app(DealWorkflow::class)->openFromProposal($lead, $proposal);
     }
 
     private function applyAssignment(

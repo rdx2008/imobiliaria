@@ -24,6 +24,8 @@ return [
     'distribution.rule_created' => 'Regra da roleta criada',
     'distribution.rule_updated' => 'Regra da roleta alterada',
     'distribution.rule_deleted' => 'Regra da roleta excluída',
+    'deal.updated' => 'Valores ou divisão de comissão alterados',
+    'deal.status_changed' => 'Situação de negócio alterada',
     'pipeline.created' => 'Funil criado',
     'pipeline.deleted' => 'Funil excluído',
     'pipeline.stage_deleted' => 'Etapa de funil excluída',
