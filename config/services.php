@@ -44,12 +44,13 @@ return [
         'graph_version' => env('WHATSAPP_GRAPH_VERSION', 'v21.0'),
     ],
 
-    // IA de atendimento (Claude, da Anthropic). Sem chave, a IA não responde e
+    // IA de atendimento (OpenAI). Sem chave, a IA não responde e
     // a conversa vai direto para o corretor.
-    'anthropic' => [
-        'key' => env('ANTHROPIC_API_KEY'),
-        'model' => env('AI_MODEL', 'claude-opus-5-5'),
+    'openai' => [
+        'key' => env('OPENAI_API_KEY'),
+        'model' => env('AI_MODEL', 'gpt-5-mini'),
         'effort' => env('AI_EFFORT', 'low'),
+        'base_url' => env('OPENAI_BASE_URL', 'https://api.openai.com/v1'),
     ],
 
 ];

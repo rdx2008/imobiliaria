@@ -35,7 +35,7 @@ WhatsApp e IA no desenvolvimento:
 php artisan whatsapp:simulate demo 11966665555 "Oi, tem casa para alugar?" --name="Paula"
 ```
 
-- A IA usa o Claude (Anthropic) e só responde com `ANTHROPIC_API_KEY` no `.env`. Sem chave, toda conversa vai direto para o corretor. Modelo e esforço: `AI_MODEL` e `AI_EFFORT`.
+- A IA usa a OpenAI e só responde com `OPENAI_API_KEY` no `.env`. Sem chave, toda conversa vai direto para o corretor. Modelo e esforço: `AI_MODEL` (padrão `gpt-5-mini`) e `AI_EFFORT` (deixe vazio em modelo sem raciocínio). Bateria de conversas com a IA real: `php artisan ai:avaliar`.
 - Em produção: `WHATSAPP_APP_SECRET` (segredo do app da Meta) é obrigatório; sem ele o webhook recusa tudo. A URL do webhook de cada imobiliária aparece em IA e WhatsApp.
 
 Testes:
@@ -134,7 +134,7 @@ Sprint 1.1, ficou para depois:
 
 Fase 0:
 
-- **MFA** obrigatória para dono e gestor (escopo de segurança, S-13) ainda não implementada.
+- Verificação em duas etapas (S-13) feita: obrigatória para dono e gestor, opcional para corretor. Falta a política por imobiliária (`mfa_required_roles` por tenant) e passkeys (Fase 2).
 - Desenvolvimento usa **SQLite**; produção deve usar PostgreSQL 16 conforme o escopo.
 - Painel do **super admin** (Filament) não instalado.
 - Checagem de senhas vazadas só roda em produção, porque consulta um serviço externo.

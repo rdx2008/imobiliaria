@@ -9,7 +9,7 @@
 
 @section('content')
     @unless ($hasKey)
-        <div class="alert alert-warning">A chave da IA não está configurada no servidor (<code>ANTHROPIC_API_KEY</code>). Enquanto isso, toda conversa vai direto para o corretor.</div>
+        <div class="alert alert-warning">A chave da IA não está configurada no servidor (<code>OPENAI_API_KEY</code>). Enquanto isso, toda conversa vai direto para o corretor.</div>
     @endunless
 
     <div class="row">

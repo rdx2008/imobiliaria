@@ -50,7 +50,7 @@ class WhatsAppTest extends TestCase
     {
         parent::setUp();
 
-        config(['services.whatsapp.app_secret' => self::SECRET, 'services.whatsapp.driver' => 'log', 'services.anthropic.key' => null]);
+        config(['services.whatsapp.app_secret' => self::SECRET, 'services.whatsapp.driver' => 'log', 'services.openai.key' => null]);
 
         $this->tenant = $this->makeTenant();
         $this->other = $this->makeTenant();

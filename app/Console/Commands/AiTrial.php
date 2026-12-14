@@ -61,8 +61,8 @@ class AiTrial extends Command
             return self::FAILURE;
         }
 
-        if (blank(config('services.anthropic.key'))) {
-            $this->error('Configure ANTHROPIC_API_KEY no .env antes de rodar.');
+        if (blank(config('services.openai.key'))) {
+            $this->error('Configure OPENAI_API_KEY no .env antes de rodar.');
 
             return self::FAILURE;
         }
@@ -127,11 +127,9 @@ class AiTrial extends Command
             }
         });
 
-        // Preço de tabela do Claude Opus 5.5: US$ 4 por milhão de tokens de entrada, US$ 20 de saída.
-        $cost = $totals['in'] / 1e6 * 4 + $totals['out'] / 1e6 * 20;
         $this->newLine();
-        $this->info(sprintf('Total: %d tokens de entrada, %d de saída, cerca de US$ %.2f (modelo %s).',
-            $totals['in'], $totals['out'], $cost, config('services.anthropic.model')));
+        $this->info(sprintf('Total: %d tokens de entrada, %d de saída (modelo %s). Custo: veja a tabela de preços da OpenAI.',
+            $totals['in'], $totals['out'], config('services.openai.model')));
 
         return self::SUCCESS;
     }

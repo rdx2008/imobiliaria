@@ -27,4 +27,12 @@ return [
     'ai.settings_updated' => 'Configuração da IA alterada',
     'whatsapp.number_connected' => 'Número de WhatsApp conectado',
     'whatsapp.number_disconnected' => 'Número de WhatsApp desconectado',
+    'mfa.enabled' => 'Verificação em duas etapas ativada',
+    'mfa.disabled' => 'Verificação em duas etapas desativada',
+    'mfa.device_replaced' => 'Aparelho da verificação em duas etapas trocado',
+    'mfa.failed' => 'Código de verificação incorreto',
+    'mfa.locked' => 'Verificação bloqueada por excesso de tentativas',
+    'mfa.recovery_code_used' => 'Login com código de recuperação',
+    'mfa.recovery_codes_regenerated' => 'Códigos de recuperação gerados de novo',
+    'mfa.reset_by_support' => 'Verificação em duas etapas zerada pelo suporte',
 ];

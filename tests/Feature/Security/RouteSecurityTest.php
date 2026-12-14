@@ -17,6 +17,13 @@ class RouteSecurityTest extends TestCase
         'login', 'login.store', 'register', 'register.store',
         'password.request', 'password.email', 'password.reset', 'password.update',
         'invitations.show', 'invitations.accept',
+        'two-factor.challenge', 'two-factor.verify',
+    ];
+
+    /** Rotas do painel liberadas sem verificação em duas etapas: só a própria ativação. */
+    private const MFA_EXEMPT = [
+        'app.two-factor.show', 'app.two-factor.start', 'app.two-factor.confirm', 'app.two-factor.cancel',
+        'app.two-factor.codes', 'app.two-factor.destroy',
     ];
 
     /** Webhooks: fora do grupo web (sem sessão, cookie e CSRF), com autenticação própria. */
@@ -73,6 +80,10 @@ class RouteSecurityTest extends TestCase
 
             if (! in_array($name, self::AUTH_ONLY, true)) {
                 $this->assertContains('tenant', $middleware, "Rota {$name} não resolve a imobiliária.");
+
+                if (! in_array($name, self::MFA_EXEMPT, true)) {
+                    $this->assertContains('mfa', $middleware, "Rota {$name} não exige verificação em duas etapas.");
+                }
             }
         }
     }
@@ -82,7 +93,7 @@ class RouteSecurityTest extends TestCase
         // Lista fechada de páginas de leitura. Toda ação que muda estado usa POST/PATCH/PUT/DELETE
         // e passa pela verificação de CSRF do grupo web.
         $readOnly = [
-            'login', 'register', 'password.request', 'password.reset', 'invitations.show',
+            'login', 'two-factor.challenge', 'app.two-factor.show', 'register', 'password.request', 'password.reset', 'invitations.show',
             'password.confirm', 'app.dashboard', 'app.team.index', 'app.profile.edit',
             'app.properties.index', 'app.properties.create', 'app.properties.show', 'app.properties.edit',
             'app.properties.photos.show',
@@ -135,6 +146,7 @@ class RouteSecurityTest extends TestCase
     {
         $expected = [
             'login.store' => 'throttle:login',
+            'two-factor.verify' => 'throttle:login',
             'register.store' => 'throttle:signup',
             'password.email' => 'throttle:password-reset',
             'password.update' => 'throttle:password-reset',
@@ -187,6 +199,16 @@ class RouteSecurityTest extends TestCase
         // Perfil e senha sempre agem sobre o usuário logado. Nenhuma rota recebe {user}.
         foreach ($this->appRoutes() as $route) {
             $this->assertNotContains('user', $route->parameterNames(), "Rota {$route->getName()} recebe {user}.");
+        }
+    }
+
+    public function test_changing_two_factor_requires_password_confirmation(): void
+    {
+        foreach (['app.two-factor.start', 'app.two-factor.codes', 'app.two-factor.destroy'] as $name) {
+            $middleware = RouteFacade::getRoutes()->getByName($name)->gatherMiddleware();
+
+            $this->assertContains('password.confirm', $middleware, "{$name} sem reconfirmação de senha.");
+            $this->assertContains('throttle:sensitive', $middleware, "{$name} sem limite de frequência.");
         }
     }
 }

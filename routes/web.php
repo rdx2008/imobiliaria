@@ -16,11 +16,13 @@ use App\Http\Controllers\App\PropertyPhotoController;
 use App\Http\Controllers\App\ProfileController;
 use App\Http\Controllers\App\TeamController;
 use App\Http\Controllers\App\TenantSwitchController;
+use App\Http\Controllers\App\TwoFactorController;
 use App\Http\Controllers\Auth\ConfirmPasswordController;
 use App\Http\Controllers\Auth\InvitationAcceptController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterTenantController;
+use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -34,6 +36,7 @@ use Illuminate\Support\Facades\Route;
 | 5. Troca de papel e desativação exigem reconfirmação de senha e têm limite de frequência.
 | 6. Recursos filhos (fotos, consentimentos) usam scopeBindings: precisam pertencer ao pai da URL.
 | 7. Exclusões só para dono e gestor já na rota, além da policy.
+| 8. Todo o painel passa por 'mfa': dono e gestor sem verificação em duas etapas só chegam à tela de ativação.
 */
 
 Route::redirect('/', '/app');
@@ -42,6 +45,10 @@ Route::redirect('/', '/app');
 Route::middleware('guest')->group(function () {
     Route::get('/entrar', [LoginController::class, 'create'])->name('login');
     Route::post('/entrar', [LoginController::class, 'store'])->middleware('throttle:login')->name('login.store');
+
+    // Segunda etapa do login: a senha já foi conferida, mas a sessão ainda não foi aberta.
+    Route::get('/entrar/verificacao', [TwoFactorChallengeController::class, 'create'])->name('two-factor.challenge');
+    Route::post('/entrar/verificacao', [TwoFactorChallengeController::class, 'store'])->middleware('throttle:login')->name('two-factor.verify');
 
     Route::get('/comecar', [RegisterTenantController::class, 'create'])->name('register');
     Route::post('/comecar', [RegisterTenantController::class, 'store'])->middleware('throttle:signup')->name('register.store');
@@ -64,8 +71,22 @@ Route::middleware('auth')->group(function () {
 });
 
 // ---------------------------------------------------------------- Painel da imobiliária
-Route::prefix('app')->name('app.')->middleware(['auth', 'tenant'])->group(function () {
+Route::prefix('app')->name('app.')->middleware(['auth', 'tenant', 'mfa'])->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
+
+    // Verificação em duas etapas do próprio usuário. Fica fora do 'mfa' para que
+    // quem é obrigado a ativar consiga chegar aqui.
+    Route::withoutMiddleware('mfa')->prefix('seguranca/duas-etapas')->name('two-factor.')->group(function () {
+        Route::get('/', [TwoFactorController::class, 'show'])->name('show');
+        Route::post('/cancelar', [TwoFactorController::class, 'cancel'])->name('cancel');
+        Route::post('/confirmar', [TwoFactorController::class, 'confirm'])->middleware('throttle:sensitive')->name('confirm');
+
+        Route::middleware(['password.confirm', 'throttle:sensitive'])->group(function () {
+            Route::post('/iniciar', [TwoFactorController::class, 'start'])->name('start');
+            Route::post('/codigos', [TwoFactorController::class, 'regenerate'])->name('codes');
+            Route::delete('/', [TwoFactorController::class, 'destroy'])->name('destroy');
+        });
+    });
 
     Route::post('/imobiliarias/{tenant}/entrar', TenantSwitchController::class)->middleware('throttle:sensitive')->name('tenants.switch');
 

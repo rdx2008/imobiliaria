@@ -58,3 +58,26 @@ Artisan::command('whatsapp:simulate {tenant : slug da imobiliária} {phone} {tex
 
     $this->info('Mensagem recebida. Veja em /app/conversas.');
 })->purpose('Simula uma mensagem de WhatsApp recebida (desenvolvimento)');
+
+// Suporte: zera a verificação em duas etapas de quem perdeu o celular e os
+// códigos de recuperação. Só pelo terminal do servidor; fica registrado.
+Artisan::command('mfa:reset {email}', function (string $email) {
+    $user = \App\Models\User::where('email', \Illuminate\Support\Str::lower($email))->first();
+
+    if (! $user || ! $user->hasTwoFactor()) {
+        $this->error('Usuário não encontrado ou sem verificação em duas etapas.');
+
+        return 1;
+    }
+
+    if (! $this->confirm("Zerar a verificação em duas etapas de {$user->email}? Confirme a identidade da pessoa antes.")) {
+        return 1;
+    }
+
+    app(\App\Support\Security\TwoFactor::class)->disable($user);
+    \Illuminate\Support\Facades\DB::table('sessions')->where('user_id', $user->id)->delete();
+    \App\Models\SecurityEvent::record('mfa.reset_by_support', $user);
+    $this->info('Zerada. As sessões abertas foram encerradas; no próximo login a pessoa ativa de novo.');
+
+    return 0;
+})->purpose('Zera a verificação em duas etapas de um usuário (suporte)');

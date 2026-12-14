@@ -21,7 +21,7 @@ class AppServiceProvider extends ServiceProvider
             ? new \App\Support\WhatsApp\CloudApiGateway
             : new \App\Support\WhatsApp\LogGateway);
 
-        $this->app->bind(\App\Support\Ai\AiClient::class, \App\Support\Ai\AnthropicAiClient::class);
+        $this->app->bind(\App\Support\Ai\AiClient::class, \App\Support\Ai\OpenAiClient::class);
 
         // Um contexto de tenant por requisição ou job (reiniciado entre eles).
         $this->app->scoped(CurrentTenant::class);

@@ -108,15 +108,15 @@ class AiAgent
                         $handoffReason = 'tool';
                     }
 
-                    $results[] = ['type' => 'tool_result', 'toolUseID' => $call['id'], 'content' => json_encode($output, JSON_UNESCAPED_UNICODE)];
+                    $results[] = ['role' => 'tool', 'tool_call_id' => $call['id'], 'content' => json_encode($output, JSON_UNESCAPED_UNICODE)];
                 }
 
                 if ($handoffReason) {
                     break;
                 }
 
-                $messages[] = ['role' => 'assistant', 'content' => $reply->assistantContent];
-                $messages[] = ['role' => 'user', 'content' => $results];
+                $messages[] = $reply->assistantMessage;
+                array_push($messages, ...$results);
             }
         } catch (AiUnavailableException) {
             $session->tool_calls = array_slice($log, -50);

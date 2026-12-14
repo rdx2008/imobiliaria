@@ -5,8 +5,8 @@ namespace App\Support\Ai;
 /**
  * Resposta normalizada do modelo.
  *
- * $assistantContent volta como veio, para ser reenviado sem alteração na
- * próxima rodada do laço (blocos de raciocínio precisam voltar intactos).
+ * $assistantMessage é a mensagem do assistente já no formato da API, para
+ * ser reenviada sem alteração na próxima rodada do laço de ferramentas.
  */
 final class AiReply
 {
@@ -17,7 +17,7 @@ final class AiReply
         public readonly string $stopReason,
         public readonly string $text,
         public readonly array $toolCalls,
-        public readonly mixed $assistantContent,
+        public readonly array $assistantMessage,
         public readonly int $tokensIn = 0,
         public readonly int $tokensOut = 0,
     ) {}

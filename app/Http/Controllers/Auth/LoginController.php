@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\SecurityEvent;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -44,11 +45,9 @@ class LoginController extends Controller
         }
 
         // Tempo de resposta constante: não revela se o e-mail existe.
-        $authenticated = (new Timebox)->call(function (Timebox $timebox) use ($email, $credentials, $request) {
-            $ok = Auth::attempt(
-                ['email' => $email, 'password' => $credentials['password'], 'is_active' => true],
-                $request->boolean('remember'),
-            );
+        // Só confere a senha; a sessão só é aberta depois (e depois do código, se houver).
+        $authenticated = (new Timebox)->call(function (Timebox $timebox) use ($email, $credentials) {
+            $ok = Auth::validate(['email' => $email, 'password' => $credentials['password'], 'is_active' => true]);
 
             if ($ok) {
                 $timebox->returnEarly();
@@ -67,10 +66,29 @@ class LoginController extends Controller
 
         RateLimiter::clear($throttleKey);
 
+        /** @var User $user */
+        $user = Auth::getLastAttempted();
+
+        if ($user->hasTwoFactor()) {
+            // Senha certa não basta: fica pendente até o código do aplicativo.
+            $request->session()->regenerate();
+            $request->session()->put(TwoFactorChallengeController::SESSION_KEY, [
+                'id' => $user->id, 'remember' => $request->boolean('remember'), 'at' => now()->timestamp,
+            ]);
+
+            return redirect()->route('two-factor.challenge');
+        }
+
+        return self::completeLogin($request, $user, $request->boolean('remember'));
+    }
+
+    /** Abre a sessão. Chamado só com todas as etapas de autenticação cumpridas. */
+    public static function completeLogin(Request $request, User $user, bool $remember): RedirectResponse
+    {
+        Auth::login($user, $remember);
+
         // Evita fixação de sessão.
         $request->session()->regenerate();
-
-        $user = $request->user();
 
         if ($user->last_tenant_id && $user->activeMembershipIn($user->last_tenant_id)) {
             $request->session()->put('current_tenant_id', $user->last_tenant_id);

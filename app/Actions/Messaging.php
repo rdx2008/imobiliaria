@@ -66,7 +66,7 @@ class Messaging
             [$message, $conversation] = DB::transaction(function () use ($number, $phone, $wamid, $type, $body, $sentAt, $profileName) {
                 $person = $this->findOrCreatePerson($phone, $profileName);
                 $settings = AiSetting::current();
-                $aiOn = $settings->enabled && filled(config('services.anthropic.key'));
+                $aiOn = $settings->enabled && filled(config('services.openai.key'));
 
                 $conversation = Conversation::where('whatsapp_number_id', $number->id)
                     ->where('contact_phone', $phone)->lockForUpdate()->first();

@@ -59,3 +59,7 @@
 .chat-body { white-space: pre-line; color: #3a3a55; word-break: break-word; }
 .chat-meta { font-size: 11px; color: #8a8aa5; margin-top: .25rem; }
 .pre-line { white-space: pre-line; }
+
+/* Verificação em duas etapas: QR sempre em fundo branco para o leitor do celular. */
+.two-factor-qr { display: inline-block; padding: 8px; background: #fff; border: 1px solid #e6e6e6; border-radius: 8px; line-height: 0; }
+.two-factor-qr svg { width: 192px; height: 192px; }

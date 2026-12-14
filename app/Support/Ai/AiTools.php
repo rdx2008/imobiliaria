@@ -36,7 +36,7 @@ class AiTools
             [
                 'name' => 'search_properties',
                 'description' => 'Busca imóveis disponíveis desta imobiliária. Use antes de citar qualquer imóvel. Devolve no máximo 5.',
-                'inputSchema' => [
+                'parameters' => [
                     'type' => 'object',
                     'properties' => [
                         'purpose' => ['type' => 'string', 'enum' => ['sale', 'rent'], 'description' => 'sale = compra, rent = aluguel'],
@@ -52,7 +52,7 @@ class AiTools
             [
                 'name' => 'get_property',
                 'description' => 'Detalhes de um imóvel pelo código (por exemplo AP0001).',
-                'inputSchema' => [
+                'parameters' => [
                     'type' => 'object',
                     'properties' => ['code' => ['type' => 'string']],
                     'required' => ['code'],
@@ -62,7 +62,7 @@ class AiTools
             [
                 'name' => 'update_qualification',
                 'description' => 'Registra o que o interessado procura, conforme ele for contando.',
-                'inputSchema' => [
+                'parameters' => [
                     'type' => 'object',
                     'properties' => [
                         'purpose' => ['type' => 'string', 'enum' => ['sale', 'rent']],
@@ -79,7 +79,7 @@ class AiTools
             [
                 'name' => 'handoff',
                 'description' => 'Passa a conversa para um corretor humano. Use quando o interessado pedir, quando quiser negociar, ou quando você não puder ajudar.',
-                'inputSchema' => [
+                'parameters' => [
                     'type' => 'object',
                     'properties' => ['reason' => ['type' => 'string']],
                     'required' => ['reason'],
@@ -92,7 +92,7 @@ class AiTools
             $tools[] = [
                 'name' => 'request_visit',
                 'description' => 'Pede uma visita a um imóvel que você já mostrou. O corretor confirma o horário depois.',
-                'inputSchema' => [
+                'parameters' => [
                     'type' => 'object',
                     'properties' => [
                         'code' => ['type' => 'string'],

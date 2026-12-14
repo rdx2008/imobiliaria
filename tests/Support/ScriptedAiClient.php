@@ -20,14 +20,14 @@ class ScriptedAiClient implements AiClient
 
     public static function text(string $text): AiReply
     {
-        return new AiReply('end_turn', $text, [], [['type' => 'text', 'text' => $text]], 100, 20);
+        return new AiReply('end_turn', $text, [], ['role' => 'assistant', 'content' => $text], 100, 20);
     }
 
     /** @param  array<string, mixed>  $input */
-    public static function tool(string $name, array $input, string $id = 'toolu_1'): AiReply
+    public static function tool(string $name, array $input, string $id = 'call_1'): AiReply
     {
         return new AiReply('tool_use', '', [['id' => $id, 'name' => $name, 'input' => $input]],
-            [['type' => 'tool_use', 'id' => $id, 'name' => $name, 'input' => $input]], 100, 20);
+            ['role' => 'assistant', 'content' => null, 'tool_calls' => [['id' => $id, 'type' => 'function', 'function' => ['name' => $name, 'arguments' => json_encode($input)]]]], 100, 20);
     }
 
     public function push(AiReply|\Throwable $reply): void

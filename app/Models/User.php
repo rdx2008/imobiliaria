@@ -22,7 +22,7 @@ class User extends Authenticatable
      */
     protected $fillable = ['name', 'email', 'phone', 'password'];
 
-    protected $hidden = ['password', 'remember_token', 'is_super_admin'];
+    protected $hidden = ['password', 'remember_token', 'is_super_admin', 'two_factor_secret', 'two_factor_recovery_codes', 'two_factor_last_step'];
 
     protected function casts(): array
     {
@@ -32,6 +32,9 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_super_admin' => 'boolean',
             'is_active' => 'boolean',
+            'two_factor_secret' => 'encrypted',
+            'two_factor_recovery_codes' => 'encrypted:array',
+            'two_factor_confirmed_at' => 'datetime',
         ];
     }
 
@@ -60,6 +63,12 @@ class User extends Authenticatable
             ->where('is_active', true)
             ->whereHas('tenant', fn ($q) => $q->whereIn('status', Tenant::USABLE_STATUSES))
             ->first();
+    }
+
+    /** Verificação em duas etapas ativa e confirmada. */
+    public function hasTwoFactor(): bool
+    {
+        return $this->two_factor_confirmed_at !== null && filled($this->two_factor_secret);
     }
 
     public function roleIn(int $tenantId): ?Role

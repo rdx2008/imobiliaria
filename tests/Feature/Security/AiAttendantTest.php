@@ -49,7 +49,7 @@ class AiAttendantTest extends TestCase
     {
         parent::setUp();
 
-        config(['services.whatsapp.driver' => 'log', 'services.anthropic.key' => 'chave-de-teste']);
+        config(['services.whatsapp.driver' => 'log', 'services.openai.key' => 'chave-de-teste']);
 
         $this->tenant = $this->makeTenant(['name' => 'Imobiliária Alfa']);
         $this->other = $this->makeTenant();

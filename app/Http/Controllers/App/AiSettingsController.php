@@ -22,7 +22,7 @@ class AiSettingsController extends Controller
         return view('app.settings.ai', [
             'settings' => $settings,
             'used' => $settings->usedThisMonth(),
-            'hasKey' => filled(config('services.anthropic.key')),
+            'hasKey' => filled(config('services.openai.key')),
             'sessions' => AiSession::with('conversation.person:id,uuid,name')->latest('id')->limit(15)->get(),
         ]);
     }

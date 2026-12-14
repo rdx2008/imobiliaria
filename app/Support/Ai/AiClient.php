@@ -4,7 +4,7 @@ namespace App\Support\Ai;
 
 /**
  * Uma chamada ao modelo. O laço de ferramentas fica no AiAgent; aqui só entra
- * e sai uma rodada. Implementações: AnthropicAiClient (produção) e, nos testes,
+ * e sai uma rodada. Implementações: OpenAiClient (produção) e, nos testes,
  * um cliente roteirizado.
  */
 interface AiClient

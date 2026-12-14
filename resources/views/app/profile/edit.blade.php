@@ -56,6 +56,26 @@
     <div class="row">
         <div class="col-12">
             <div class="card">
+                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <h4 class="card-title mb-1">Verificação em duas etapas
+                            @if ($user->hasTwoFactor())
+                                <span class="badge light badge-success ms-2">ativa</span>
+                            @else
+                                <span class="badge light badge-danger ms-2">desativada</span>
+                            @endif
+                        </h4>
+                        <span class="fs-13">Além da senha, um código do aplicativo autenticador a cada login.</span>
+                    </div>
+                    <a href="{{ route('app.two-factor.show') }}" class="btn btn-primary btn-sm">{{ $user->hasTwoFactor() ? 'Gerenciar' : 'Ativar' }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
                 <div class="card-header border-0 pb-0"><h4 class="card-title">Dispositivos conectados</h4></div>
                 <div class="card-body">
                     <div class="table-responsive">
