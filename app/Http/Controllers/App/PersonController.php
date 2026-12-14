@@ -52,6 +52,7 @@ class PersonController extends Controller
             'people' => $people,
             'filters' => $filters,
             'isAgent' => $this->context->membership()->hasRole(\App\Enums\Role::Agent),
+            'canMerge' => $this->context->membership()->hasRole(\App\Enums\Role::Owner, \App\Enums\Role::Manager),
         ]);
     }
 

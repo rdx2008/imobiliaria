@@ -6,6 +6,9 @@
     : 'Proprietários, interessados, inquilinos e fiadores da imobiliária.')
 
 @section('actions')
+    @if ($canMerge)
+        <a href="{{ route('app.people.duplicates') }}" class="btn btn-light rounded">Duplicadas</a>
+    @endif
     @can('create', \App\Models\Person::class)
         <a href="{{ route('app.people.create') }}" class="btn btn-primary rounded light">+ Nova pessoa</a>
     @endcan

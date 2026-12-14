@@ -13,6 +13,7 @@ use App\Http\Controllers\App\LeadDealController;
 use App\Http\Controllers\App\ManagementController;
 use App\Http\Controllers\App\PersonConsentController;
 use App\Http\Controllers\App\PersonController;
+use App\Http\Controllers\App\PersonMergeController;
 use App\Http\Controllers\App\PipelineController;
 use App\Http\Controllers\App\PropertyController;
 use App\Http\Controllers\App\PropertyDocumentController;
@@ -130,6 +131,14 @@ Route::prefix('app')->name('app.')->middleware(['auth', 'tenant', 'mfa'])->group
 
     // Pessoas: a lista já sai filtrada pela carteira do corretor (Person::visibleTo).
     Route::get('/pessoas', [PersonController::class, 'index'])->name('people.index');
+
+    // Duplicadas e fusão (S-26): só dono e gestor; reversível por 7 dias.
+    Route::middleware('role:owner,manager')->group(function () {
+        Route::get('/pessoas/duplicadas', [PersonMergeController::class, 'index'])->name('people.duplicates');
+        Route::get('/pessoas/{person}/juntar', [PersonMergeController::class, 'preview'])->name('people.merge.preview');
+        Route::post('/pessoas/{person}/juntar', [PersonMergeController::class, 'store'])->middleware('throttle:sensitive')->name('people.merge');
+        Route::post('/pessoas/fusoes/{merge}/desfazer', [PersonMergeController::class, 'undo'])->middleware('throttle:sensitive')->name('people.merge.undo');
+    });
     Route::get('/pessoas/nova', [PersonController::class, 'create'])->name('people.create');
     Route::post('/pessoas', [PersonController::class, 'store'])->name('people.store');
     Route::get('/pessoas/{person}', [PersonController::class, 'show'])->name('people.show');

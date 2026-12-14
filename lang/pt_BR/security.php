@@ -24,6 +24,8 @@ return [
     'property.document_deleted' => 'Documento de imóvel removido',
     'property.document_unreadable' => 'Documento de imóvel ilegível ou adulterado',
     'person.deleted' => 'Pessoa excluída',
+    'person.merged' => 'Pessoas duplicadas unidas',
+    'person.merge_undone' => 'Fusão de pessoas desfeita',
     'lead.deleted' => 'Lead excluído',
     'distribution.rule_created' => 'Regra da roleta criada',
     'distribution.rule_updated' => 'Regra da roleta alterada',

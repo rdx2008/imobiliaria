@@ -128,7 +128,7 @@ Sprint 1.2, ficou para depois:
 
 Sprint 1.1, ficou para depois:
 - Busca com **Meilisearch** (hoje a busca é SQL com bindings) e **mapa** com PostGIS (hoje latitude e longitude decimais).
-- Documentos do imóvel feitos (cifrados em disco; trocar `APP_KEY` sem recifrar os torna ilegíveis). Falta antivírus (ClamAV) nos documentos, fusão de pessoas duplicadas (S-26) e descrição gerada por IA.
+- Documentos do imóvel feitos (cifrados em disco; trocar `APP_KEY` sem recifrar os torna ilegíveis). Fusão de pessoas duplicadas feita (reversível por 7 dias). Falta antivírus (ClamAV) nos documentos e descrição gerada por IA.
 - A fila roda em modo `sync` no desenvolvimento (`.env`); em produção use Redis com Horizon.
 
 Fase 0:
