@@ -56,6 +56,32 @@
     <div class="row">
         <div class="col-12">
             <div class="card">
+                <div class="card-header border-0 pb-0"><h4 class="card-title">Avisos de novo lead</h4></div>
+                <div class="card-body">
+                    <p class="fs-13">O aviso sempre aparece no sino do painel. Escolha por onde mais quer ser avisado.</p>
+                    <form method="POST" action="{{ route('app.profile.alerts') }}">
+                        @csrf
+                        @method('PATCH')
+                        <div class="form-check mb-2">
+                            <input type="checkbox" class="form-check-input" id="alert_email" name="alert_email" value="1" @checked($user->alert_email)>
+                            <label class="form-check-label" for="alert_email">E-mail ({{ $user->email }})</label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input type="checkbox" class="form-check-input" id="alert_whatsapp" name="alert_whatsapp" value="1" @checked($user->alert_whatsapp)>
+                            <label class="form-check-label" for="alert_whatsapp">WhatsApp
+                                @if ($user->phone) ({{ \App\Support\Phone::format(\App\Support\Phone::normalize($user->phone)) }}) @else <span class="text-danger">(cadastre seu telefone acima)</span> @endif
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm">Salvar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
                 <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <div>
                         <h4 class="card-title mb-1">Verificação em duas etapas

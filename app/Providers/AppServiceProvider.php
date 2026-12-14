@@ -54,6 +54,8 @@ class AppServiceProvider extends ServiceProvider
             $view->with([
                 'currentTenant' => $context->get(),
                 'currentMembership' => $context->membership(),
+                'alerts' => \App\Models\AgentAlert::with('lead:id,uuid')->where('user_id', $user->id)->latest('id')->limit(8)->get(),
+                'unreadAlerts' => \App\Models\AgentAlert::where('user_id', $user->id)->whereNull('read_at')->count(),
                 'otherTenants' => $user->memberships()
                     ->with('tenant')
                     ->where('is_active', true)

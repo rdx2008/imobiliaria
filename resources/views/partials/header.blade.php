@@ -24,6 +24,32 @@
                         </li>
                     @endif
 
+                    <li class="nav-item dropdown notification_dropdown">
+                        <a class="nav-link position-relative" href="#" role="button" data-bs-toggle="dropdown" aria-label="Avisos{{ $unreadAlerts ? ' ('.$unreadAlerts.' não lidos)' : '' }}">
+                            <i class="flaticon-381-notification"></i>
+                            @if ($unreadAlerts)
+                                <span class="badge light text-white bg-danger rounded-circle alert-count">{{ $unreadAlerts > 9 ? '9+' : $unreadAlerts }}</span>
+                            @endif
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end p-2 alert-menu">
+                            <h6 class="dropdown-header">Avisos</h6>
+                            @forelse ($alerts as $alert)
+                                <a class="dropdown-item text-wrap @if (! $alert->read_at) font-w600 @endif" href="{{ $alert->lead ? route('app.leads.show', $alert->lead) : '#' }}">
+                                    {{ $alert->title }}
+                                    <span class="d-block fs-12 text-muted font-w400">{{ $alert->created_at->diffForHumans() }}</span>
+                                </a>
+                            @empty
+                                <span class="dropdown-item-text text-muted fs-13">Nenhum aviso.</span>
+                            @endforelse
+                            @if ($unreadAlerts)
+                                <form method="POST" action="{{ route('app.alerts.read') }}" class="border-top mt-1 pt-1">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item fs-13">Marcar todos como lidos</button>
+                                </form>
+                            @endif
+                        </div>
+                    </li>
+
                     <li class="nav-item dropdown header-profile">
                         <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown">
                             <div class="header-info">

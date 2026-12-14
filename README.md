@@ -120,7 +120,7 @@ Sprint 1.4, ficou para depois:
 
 Sprint 1.3, ficou para depois:
 - **Reverb** (WebSocket): o painel do gestor atualiza por consulta a cada 30 s, sem servidor de WebSocket.
-- Aviso ao corretor por WhatsApp e push quando recebe um lead (ainda pendente), alertas configuráveis ao gestor e estratégia "por desempenho".
+- Aviso ao corretor quando recebe um lead: feito no sino do painel, por e-mail e por WhatsApp (este exige o template `novo_lead_corretor` aprovado na Meta). Falta o push no navegador/celular, alertas configuráveis ao gestor e a estratégia "por desempenho".
 
 Sprint 1.2, ficou para depois:
 - **Google Calendar** (precisa de credenciais OAuth do Google) e confirmação de visita por template de WhatsApp (o template existe; o envio automático não).

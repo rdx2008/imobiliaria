@@ -74,6 +74,8 @@
                 <div class="card-body">
                     <p class="fs-13 text-muted">Fora da janela de 24 h só template aprovado pela Meta pode ser enviado. Use <code>@{{1}}</code>, <code>@{{2}}</code> para as variáveis.</p>
 
+                    <p class="fs-13 text-muted">Para avisar o corretor por WhatsApp quando ele recebe um lead, registre e aprove na Meta um template chamado <code>{{ \App\Actions\AgentAlerts::TEMPLATE }}</code> com três variáveis (nome do corretor, aviso e link). Sem ele, o aviso sai só pelo painel e por e-mail.</p>
+
                     @forelse ($templates as $template)
                         <div class="border-bottom py-2">
                             <div class="d-flex justify-content-between align-items-center">

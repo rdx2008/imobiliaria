@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\App\AgendaController;
 use App\Http\Controllers\App\AiSettingsController;
+use App\Http\Controllers\App\AlertController;
 use App\Http\Controllers\App\InboxController;
 use App\Http\Controllers\App\WhatsAppSettingsController;
 use App\Http\Controllers\App\DashboardController;
@@ -93,6 +94,8 @@ Route::prefix('app')->name('app.')->middleware(['auth', 'tenant', 'mfa'])->group
     // Perfil: sempre o próprio usuário.
     Route::get('/perfil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/perfil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('/perfil/avisos', [AlertController::class, 'preferences'])->name('profile.alerts');
+    Route::post('/avisos/lidos', [AlertController::class, 'readAll'])->name('alerts.read');
     Route::put('/perfil/senha', [ProfileController::class, 'updatePassword'])->middleware('throttle:sensitive')->name('profile.password');
     Route::delete('/perfil/sessoes/{sessionId}', [ProfileController::class, 'destroySession'])
         ->where('sessionId', '[A-Za-z0-9]{40}')->name('profile.sessions.destroy');

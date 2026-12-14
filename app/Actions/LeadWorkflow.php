@@ -160,6 +160,8 @@ class LeadWorkflow
 
                 LeadAssignment::where('lead_id', $lead->id)->whereNull('released_at')
                     ->update(['due_at' => $lead->first_response_due_at]);
+
+                app(AgentAlerts::class)->leadAssigned($lead, $lead->assigned_user_id, 'handoff');
             } else {
                 $lead->status = LeadStatus::New;
                 $lead->save();
@@ -590,6 +592,12 @@ class LeadWorkflow
             'to' => $assignee->user->name,
             'rule' => $rule?->name ?? ($actorUserId ? null : 'Rodízio padrão'),
         ]));
+
+        // Avisa quem recebeu. Não avisa enquanto a IA atende (o aviso sai na passagem)
+        // nem quem atribuiu o lead a si mesmo.
+        if ($lead->status !== LeadStatus::AiHandling && $actorUserId !== $assignee->user_id) {
+            app(AgentAlerts::class)->leadAssigned($lead, $assignee->user_id);
+        }
     }
 
     private function closeOpenAssignment(Lead $lead, string $reason): void

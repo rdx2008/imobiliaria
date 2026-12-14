@@ -201,6 +201,9 @@ class LeadController extends Controller
     {
         Gate::authorize('view', $lead);
 
+        // Abrir o lead dá por lidos os avisos dele para quem abriu.
+        app(\App\Actions\AgentAlerts::class)->markRead(auth()->id(), $lead->id);
+
         $lead->load([
             'person', 'pipeline.stages', 'stage', 'source', 'property', 'assignee', 'lostReason',
             'events.actor', 'visits.property', 'visits.user', 'proposals.property', 'proposals.createdBy',

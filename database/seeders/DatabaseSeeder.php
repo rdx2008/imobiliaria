@@ -164,6 +164,7 @@ class DatabaseSeeder extends Seeder
         foreach ([
             ['retomar_contato', 'Olá {{1}}, aqui é da Imobiliária Demo. Podemos continuar a conversa sobre o imóvel {{2}}?', 2, 'approved'],
             ['confirmar_visita', 'Olá {{1}}, sua visita está marcada para {{2}}. Responda SIM para confirmar.', 2, 'pending'],
+            [\App\Actions\AgentAlerts::TEMPLATE, 'Olá {{1}}. {{2}}. Abra o lead: {{3}}', 3, 'approved'],
         ] as [$name, $body, $vars, $status]) {
             $template = new MessageTemplate;
             $template->name = $name;
