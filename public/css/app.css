@@ -67,3 +67,6 @@
 /* Sino de avisos no cabeçalho. */
 .alert-count { position: absolute; top: 2px; right: 0; min-width: 18px; height: 18px; padding: 0 4px; font-size: 11px; line-height: 18px; }
 .alert-menu { width: 300px; max-width: 90vw; }
+
+/* Funis e etapas: campos numéricos curtos. */
+.stage-number { width: 110px; }

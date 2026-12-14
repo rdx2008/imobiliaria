@@ -124,7 +124,6 @@ Sprint 1.3, ficou para depois:
 
 Sprint 1.2, ficou para depois:
 - **Google Calendar** (precisa de credenciais OAuth do Google) e confirmação de visita por template de WhatsApp (o template existe; o envio automático não).
-- Tela para a gestão editar funis e etapas (hoje vêm os padrões de Venda e Locação).
 - Negócios fechados com divisão de comissão (`deals`, `commission_splits`).
 
 Sprint 1.1, ficou para depois:

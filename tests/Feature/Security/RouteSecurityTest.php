@@ -99,7 +99,7 @@ class RouteSecurityTest extends TestCase
             'app.properties.photos.show',
             'app.people.index', 'app.people.create', 'app.people.show', 'app.people.edit',
             'app.leads.index', 'app.leads.create', 'app.leads.show', 'app.agenda.index',
-            'app.management.dashboard', 'app.reports.index', 'app.reports.export', 'app.distribution.index',
+            'app.management.dashboard', 'app.reports.index', 'app.reports.export', 'app.distribution.index', 'app.pipelines.index',
             'app.inbox.index', 'app.inbox.show', 'app.settings.ai', 'app.settings.whatsapp',
             'webhooks.whatsapp.verify',
         ];

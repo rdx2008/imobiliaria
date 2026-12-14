@@ -12,6 +12,7 @@ use App\Http\Controllers\App\LeadDealController;
 use App\Http\Controllers\App\ManagementController;
 use App\Http\Controllers\App\PersonConsentController;
 use App\Http\Controllers\App\PersonController;
+use App\Http\Controllers\App\PipelineController;
 use App\Http\Controllers\App\PropertyController;
 use App\Http\Controllers\App\PropertyPhotoController;
 use App\Http\Controllers\App\ProfileController;
@@ -171,6 +172,18 @@ Route::prefix('app')->name('app.')->middleware(['auth', 'tenant', 'mfa'])->group
         Route::get('/gestao', [ManagementController::class, 'dashboard'])->name('management.dashboard');
         Route::get('/relatorios', [ManagementController::class, 'reports'])->name('reports.index');
         Route::get('/relatorios/exportar', [ManagementController::class, 'export'])->middleware('throttle:sensitive')->name('reports.export');
+
+        // Funis e etapas. Etapas resolvidas dentro do funil da URL: etapa de outro funil = 404.
+        Route::get('/configuracoes/funis', [PipelineController::class, 'index'])->name('pipelines.index');
+        Route::post('/configuracoes/funis', [PipelineController::class, 'store'])->middleware('throttle:sensitive')->name('pipelines.store');
+        Route::patch('/configuracoes/funis/{pipeline}', [PipelineController::class, 'update'])->name('pipelines.update');
+        Route::delete('/configuracoes/funis/{pipeline}', [PipelineController::class, 'destroy'])->middleware('throttle:sensitive')->name('pipelines.destroy');
+        Route::scopeBindings()->group(function () {
+            Route::post('/configuracoes/funis/{pipeline}/etapas', [PipelineController::class, 'storeStage'])->name('pipelines.stages.store');
+            Route::patch('/configuracoes/funis/{pipeline}/etapas/{stage}', [PipelineController::class, 'updateStage'])->name('pipelines.stages.update');
+            Route::patch('/configuracoes/funis/{pipeline}/etapas/{stage}/mover', [PipelineController::class, 'moveStage'])->name('pipelines.stages.move');
+            Route::delete('/configuracoes/funis/{pipeline}/etapas/{stage}', [PipelineController::class, 'destroyStage'])->middleware('throttle:sensitive')->name('pipelines.stages.destroy');
+        });
 
         Route::get('/configuracoes/distribuicao', [DistributionRuleController::class, 'index'])->name('distribution.index');
         Route::post('/configuracoes/distribuicao', [DistributionRuleController::class, 'store'])->name('distribution.store');

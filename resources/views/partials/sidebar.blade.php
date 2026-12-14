@@ -54,6 +54,12 @@
                         <span class="nav-text">Relatórios</span>
                     </a>
                 </li>
+                <li class="{{ request()->routeIs('app.pipelines.*') ? 'mm-active' : '' }}">
+                    <a class="ai-icon" href="{{ route('app.pipelines.index') }}">
+                        <i class="flaticon-381-layer-1"></i>
+                        <span class="nav-text">Funis e etapas</span>
+                    </a>
+                </li>
                 <li class="{{ request()->routeIs('app.distribution.*') ? 'mm-active' : '' }}">
                     <a class="ai-icon" href="{{ route('app.distribution.index') }}">
                         <i class="flaticon-381-repeat-1"></i>
