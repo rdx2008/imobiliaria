@@ -110,6 +110,13 @@ class Messaging
             return null; // mesmo wamid chegando em paralelo
         }
 
+        // Resposta a um pedido de confirmação de visita: trata aqui e a IA não entra.
+        if ($type === 'text' && ($reply = app(VisitConfirmations::class)->handleReply($conversation, $body)) !== null) {
+            $this->queue($conversation, 'system', null, 'text', $reply, null);
+
+            return $message;
+        }
+
         if ($conversation->status === 'ai') {
             RunAiTurn::dispatch($conversation->tenant_id, $conversation->id)->afterCommit();
         }

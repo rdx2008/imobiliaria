@@ -249,6 +249,17 @@
                                         <span class="text-black">{{ $visit->scheduled_at->format('d/m H:i') }} · {{ $visit->property->code }}</span>
                                         <span class="badge light badge-{{ $visit->isOpen() ? 'warning' : ($visit->status === 'done' ? 'success' : 'dark') }}">{{ $visit->statusLabel() }}</span>
                                     </div>
+                                    @if ($visit->confirmed_at)
+                                        <div class="fs-12 text-success">Confirmada {{ $visit->confirmed_via === 'whatsapp' ? 'pelo contato no WhatsApp' : 'pela equipe' }} em {{ $visit->confirmed_at->format('d/m H:i') }}</div>
+                                    @elseif ($visit->confirmation_sent_at)
+                                        <div class="fs-12 text-muted">Pedido de confirmação enviado pelo WhatsApp em {{ $visit->confirmation_sent_at->format('d/m H:i') }}</div>
+                                    @endif
+                                    @if ($visit->status === 'scheduled' && $visit->scheduled_at->isFuture())
+                                        <form method="POST" action="{{ route('app.leads.visits.confirmation', [$lead, $visit]) }}" class="mt-1">
+                                            @csrf
+                                            <button type="submit" class="btn btn-light btn-xs">{{ $visit->confirmation_sent_at ? 'Reenviar pedido de confirmação' : 'Pedir confirmação pelo WhatsApp' }}</button>
+                                        </form>
+                                    @endif
                                     @if ($visit->feedback)<div class="fs-13 text-pre-line">{{ $visit->feedback }}</div>@endif
                                     @if ($visit->isOpen())
                                         <form method="POST" action="{{ route('app.leads.visits.update', [$lead, $visit]) }}" class="mt-2">

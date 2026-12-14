@@ -123,7 +123,7 @@ Sprint 1.3, ficou para depois:
 - Aviso ao corretor quando recebe um lead: feito no sino do painel, por e-mail e por WhatsApp (este exige o template `novo_lead_corretor` aprovado na Meta). Falta o push no navegador/celular, alertas configuráveis ao gestor e a estratégia "por desempenho".
 
 Sprint 1.2, ficou para depois:
-- **Google Calendar** (precisa de credenciais OAuth do Google) e confirmação de visita por template de WhatsApp (o template existe; o envio automático não).
+- **Google Calendar** (precisa de credenciais OAuth do Google) (a confirmação de visita por WhatsApp já é automática, com o template `confirmar_visita` aprovado).
 - Negócios e comissões feitos. Falta: regra padrão de divisão por imobiliária (hoje o negócio nasce 100% com a imobiliária), negócio sem proposta e repasse financeiro (Fase 2).
 
 Sprint 1.1, ficou para depois:

@@ -29,7 +29,7 @@ class Visit extends Model
 
     protected function casts(): array
     {
-        return ['scheduled_at' => 'datetime'];
+        return ['scheduled_at' => 'datetime', 'confirmation_sent_at' => 'datetime', 'confirmed_at' => 'datetime'];
     }
 
     protected static function booted(): void

@@ -157,6 +157,7 @@ Route::prefix('app')->name('app.')->middleware(['auth', 'tenant', 'mfa'])->group
 
     Route::scopeBindings()->group(function () {
         Route::patch('/leads/{lead}/visitas/{visit}', [LeadDealController::class, 'updateVisit'])->name('leads.visits.update');
+        Route::post('/leads/{lead}/visitas/{visit}/confirmacao', [LeadDealController::class, 'requestVisitConfirmation'])->middleware('throttle:messages')->name('leads.visits.confirmation');
         Route::patch('/leads/{lead}/propostas/{proposal}', [LeadDealController::class, 'updateProposal'])->name('leads.proposals.update');
     });
 

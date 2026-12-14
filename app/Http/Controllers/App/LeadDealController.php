@@ -61,6 +61,20 @@ class LeadDealController extends Controller
         return back()->with('status', 'Visita atualizada.');
     }
 
+    /** Reenvia o pedido de confirmação pelo WhatsApp. */
+    public function requestVisitConfirmation(Lead $lead, Visit $visit, \App\Actions\VisitConfirmations $confirmations): RedirectResponse
+    {
+        Gate::authorize('update', $lead);
+
+        if ($reason = $confirmations->blocker($visit)) {
+            throw ValidationException::withMessages(['visit' => $reason]);
+        }
+
+        $confirmations->request($visit);
+
+        return back()->with('status', 'Pedido de confirmação enviado pelo WhatsApp.');
+    }
+
     public function storeProposal(Request $request, Lead $lead): RedirectResponse
     {
         Gate::authorize('update', $lead);

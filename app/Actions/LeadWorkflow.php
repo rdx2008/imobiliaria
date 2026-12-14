@@ -419,6 +419,8 @@ class LeadWorkflow
             $lead->last_activity_at = now();
             $lead->save();
 
+            \App\Jobs\RequestVisitConfirmation::dispatch($visit->tenant_id, $visit->id)->afterCommit();
+
             return $visit;
         });
     }
@@ -433,6 +435,12 @@ class LeadWorkflow
             }
 
             $visit->status = $status;
+
+            if ($status === 'confirmed') {
+                $visit->confirmed_at = now();
+                $visit->confirmed_via = 'user';
+            }
+
             $visit->feedback = $feedback;
             $visit->feedback_rating = $rating;
             $visit->save();
