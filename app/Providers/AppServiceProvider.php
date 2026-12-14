@@ -82,6 +82,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Ações sensíveis do usuário logado: troca de senha, de papel, convites, reconfirmação.
         // Upload de fotos: por usuário, para conter abuso de disco e CPU.
+        // Download de documentos: freia a extração em massa.
+        RateLimiter::for('downloads', fn (Request $r) => Limit::perMinute(20)->by('user:'.($r->user()?->id ?? $r->ip())));
+
         RateLimiter::for('uploads', fn (Request $r) => Limit::perMinute(15)->by('user:'.($r->user()?->id ?? $r->ip())));
 
         // Criação de leads: freia enumeração de contatos por telefone.

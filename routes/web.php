@@ -15,6 +15,7 @@ use App\Http\Controllers\App\PersonConsentController;
 use App\Http\Controllers\App\PersonController;
 use App\Http\Controllers\App\PipelineController;
 use App\Http\Controllers\App\PropertyController;
+use App\Http\Controllers\App\PropertyDocumentController;
 use App\Http\Controllers\App\PropertyPhotoController;
 use App\Http\Controllers\App\ProfileController;
 use App\Http\Controllers\App\TeamController;
@@ -120,6 +121,11 @@ Route::prefix('app')->name('app.')->middleware(['auth', 'tenant', 'mfa'])->group
         Route::patch('/imoveis/{property}/fotos/{photo}/mover', [PropertyPhotoController::class, 'move'])->name('properties.photos.move');
         Route::patch('/imoveis/{property}/fotos/{photo}/capa', [PropertyPhotoController::class, 'cover'])->name('properties.photos.cover');
         Route::delete('/imoveis/{property}/fotos/{photo}', [PropertyPhotoController::class, 'destroy'])->name('properties.photos.destroy');
+
+        // Documentos do imóvel: cifrados em disco, sempre baixados por aqui e auditados.
+        Route::post('/imoveis/{property}/documentos', [PropertyDocumentController::class, 'store'])->middleware('throttle:uploads')->name('properties.documents.store');
+        Route::get('/imoveis/{property}/documentos/{document}', [PropertyDocumentController::class, 'show'])->middleware('throttle:downloads')->name('properties.documents.show');
+        Route::delete('/imoveis/{property}/documentos/{document}', [PropertyDocumentController::class, 'destroy'])->middleware('throttle:sensitive')->name('properties.documents.destroy');
     });
 
     // Pessoas: a lista já sai filtrada pela carteira do corretor (Person::visibleTo).

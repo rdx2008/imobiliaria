@@ -96,7 +96,7 @@ class RouteSecurityTest extends TestCase
             'login', 'two-factor.challenge', 'app.two-factor.show', 'register', 'password.request', 'password.reset', 'invitations.show',
             'password.confirm', 'app.dashboard', 'app.team.index', 'app.profile.edit',
             'app.properties.index', 'app.properties.create', 'app.properties.show', 'app.properties.edit',
-            'app.properties.photos.show',
+            'app.properties.photos.show', 'app.properties.documents.show',
             'app.people.index', 'app.people.create', 'app.people.show', 'app.people.edit',
             'app.leads.index', 'app.leads.create', 'app.leads.show', 'app.agenda.index',
             'app.management.dashboard', 'app.reports.index', 'app.reports.export', 'app.distribution.index', 'app.pipelines.index', 'app.deals.index', 'app.deals.show', 'app.commissions.mine',

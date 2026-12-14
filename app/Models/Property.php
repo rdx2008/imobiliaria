@@ -101,6 +101,11 @@ class Property extends Model
         return $this->hasMany(PropertyPhoto::class)->orderBy('position')->orderBy('id');
     }
 
+    public function documents(): HasMany
+    {
+        return $this->hasMany(PropertyDocument::class)->latest('id');
+    }
+
     public function priceHistory(): HasMany
     {
         return $this->hasMany(PropertyPriceHistory::class)->latest('created_at')->latest('id');

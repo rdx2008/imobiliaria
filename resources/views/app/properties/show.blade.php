@@ -96,6 +96,68 @@
                 </div>
             </div>
 
+            @can('viewOwner', $property)
+                <div class="card">
+                    <div class="card-header border-0 pb-0">
+                        <h4 class="card-title">Documentos <span class="fs-14 text-muted">({{ $property->documents->count() }})</span></h4>
+                    </div>
+                    <div class="card-body">
+                        @forelse ($property->documents as $document)
+                            <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom py-2 gap-2">
+                                <div>
+                                    <span class="badge light badge-info me-1">{{ $document->typeLabel() }}</span>
+                                    <span class="text-black font-w600">{{ $document->title }}</span>
+                                    <div class="fs-12 text-muted">
+                                        {{ strtoupper(\App\Models\PropertyDocument::MIMES[$document->mime] ?? '') }} · {{ number_format($document->size_bytes / 1024, 0, ',', '.') }} KB · enviado por {{ $document->uploadedBy?->name ?? '—' }} em {{ $document->created_at->format('d/m/Y') }}
+                                        @if ($document->expires_at)
+                                            · <span class="@if ($document->isExpired()) text-danger @endif">{{ $document->isExpired() ? 'venceu' : 'vence' }} em {{ $document->expires_at->format('d/m/Y') }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-1">
+                                    <a href="{{ route('app.properties.documents.show', [$property, $document]) }}" class="btn btn-light btn-xs">Baixar</a>
+                                    @if ($canUpdate)
+                                        <form method="POST" action="{{ route('app.properties.documents.destroy', [$property, $document]) }}" data-confirm="Remover o documento {{ $document->title }}? Não dá para desfazer.">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="btn btn-outline-danger btn-xs">Remover</button>
+                                        </form>
+                                    @endif
+                                </div>
+                            </div>
+                        @empty
+                            <p class="mb-3">Nenhum documento.</p>
+                        @endforelse
+
+                        @if ($canUpdate)
+                            <form method="POST" action="{{ route('app.properties.documents.store', $property) }}" enctype="multipart/form-data" class="row g-2 align-items-end mt-2">
+                                @csrf
+                                <div class="col-md-3">
+                                    <label class="form-label fs-13" for="doc-type">Tipo</label>
+                                    <select name="type" id="doc-type" class="form-control form-control-sm" required>
+                                        @foreach (\App\Models\PropertyDocument::TYPES as $key => $label)
+                                            <option value="{{ $key }}">{{ $label }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fs-13" for="doc-title">Descrição (opcional)</label>
+                                    <input type="text" name="title" id="doc-title" class="form-control form-control-sm" maxlength="120">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label fs-13" for="doc-expires">Vence em (opcional)</label>
+                                    <input type="date" name="expires_at" id="doc-expires" class="form-control form-control-sm">
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="file" name="file" accept="application/pdf,image/jpeg,image/png" required class="form-control form-control-sm" aria-label="Arquivo">
+                                </div>
+                                <div class="col-md-4"><button type="submit" class="btn btn-sm btn-primary">Guardar documento</button></div>
+                                <small class="col-12">PDF, JPG ou PNG, até 15 MB. O arquivo é guardado criptografado e cada download fica registrado.</small>
+                            </form>
+                        @endif
+                    </div>
+                </div>
+            @endcan
+
             <div class="card">
                 <div class="card-header border-0 pb-0"><h4 class="card-title">Ficha</h4></div>
                 <div class="card-body">
