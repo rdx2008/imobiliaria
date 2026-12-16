@@ -98,6 +98,17 @@
                         <div class="mt-3">
                             <label class="form-label" for="description">Descrição</label>
                             <textarea id="description" name="description" class="form-control" rows="6" maxlength="5000">{{ old('description', $property->description) }}</textarea>
+                            @if ($editing)
+                                <div class="d-flex align-items-center flex-wrap mt-2">
+                                    @if (filled(config('services.openai.key')))
+                                        {{-- Envia este mesmo formulário para a rota de sugestão: nada é salvo, o texto volta para revisão. --}}
+                                        <button type="submit" class="btn btn-outline-primary btn-xs mr-2" formaction="{{ route('app.properties.describe', $property) }}">Sugerir descrição com IA</button>
+                                        <small class="text-muted">Usa só as características, o bairro e a cidade. Substitui o texto do campo; revise antes de salvar.</small>
+                                    @else
+                                        <small class="text-muted">Sugestão de descrição com IA: disponível quando a chave da OpenAI estiver configurada.</small>
+                                    @endif
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>

@@ -90,6 +90,12 @@ class AppServiceProvider extends ServiceProvider
         // Criação de leads: freia enumeração de contatos por telefone.
         RateLimiter::for('leads', fn (Request $r) => Limit::perMinute(30)->by('user:'.($r->user()?->id ?? $r->ip())));
 
+        // Texto gerado por IA: gasta créditos; limite por usuário e por imobiliária no dia.
+        RateLimiter::for('ai-text', fn (Request $r) => [
+            Limit::perMinute(5)->by('ai-user:'.($r->user()?->id ?? $r->ip())),
+            Limit::perDay(150)->by('ai-tenant:'.(app(\App\Support\Tenancy\CurrentTenant::class)->has() ? app(\App\Support\Tenancy\CurrentTenant::class)->id() : 'none')),
+        ]);
+
         RateLimiter::for('sensitive', fn (Request $r) => Limit::perMinute(10)->by('user:'.($r->user()?->id ?? $r->ip())));
 
         // Webhook da Meta: volume alto e legítimo, mas limitado por imobiliária na URL.

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\App;
 
 use App\Actions\ChangePropertyStatus;
+use App\Actions\DescribeProperty;
 use App\Actions\SaveProperty;
 use App\Enums\PropertyPurpose;
 use App\Enums\PropertyStatus;
@@ -13,6 +14,7 @@ use App\Models\Property;
 use App\Models\PropertyType;
 use App\Models\SecurityEvent;
 use App\Models\TenantUser;
+use App\Support\Ai\AiUnavailableException;
 use App\Support\Money;
 use App\Support\Tenancy\CurrentTenant;
 use Illuminate\Http\RedirectResponse;
@@ -132,6 +134,34 @@ class PropertyController extends Controller
         $save->update($property, $data, $privileged, $ownerId, $this->context->membership(), $request->input('price_change_reason'));
 
         return redirect()->route('app.properties.show', $property)->with('status', 'Imóvel atualizado.');
+    }
+
+    /**
+     * Sugere uma descrição com IA a partir do formulário de edição, sem salvar nada:
+     * volta ao formulário com o que a pessoa já tinha digitado e a sugestão no campo.
+     */
+    public function describe(Request $request, Property $property, DescribeProperty $describe): RedirectResponse
+    {
+        Gate::authorize('update', $property);
+
+        $back = redirect()->route('app.properties.edit', $property);
+        // Devolve ao formulário só os campos dele (nada de _token/_method nem chaves inventadas).
+        $fields = ['title', 'purpose', 'type_id', 'sale_price', 'rent_price', 'condo_fee', 'iptu', 'area_total', 'area_useful',
+            'bedrooms', 'suites', 'bathrooms', 'parking', 'floor', 'features', 'description', 'address', 'latitude', 'longitude',
+            'show_address_level', 'exclusivity_until', 'keys_location', 'published_on_site', 'owner_person', 'price_change_reason',
+            'captured_by', 'commission_percent', 'highlight'];
+        $input = $request->only($fields);
+
+        try {
+            $text = $describe->generate($describe->facts($property, $input));
+        } catch (AiUnavailableException) {
+            return $back->withInput($input)->with('warning', 'Não foi possível gerar a descrição agora. Tente de novo em instantes ou escreva manualmente.');
+        }
+
+        SecurityEvent::record('property.description_generated', null, ['property' => $property->uuid]);
+
+        return $back->withInput(['description' => $text] + $input)
+            ->with('status', 'Descrição sugerida pela IA. Revise o texto e clique em Salvar alterações para usá-la.');
     }
 
     public function changeStatus(Request $request, Property $property, ChangePropertyStatus $change): RedirectResponse

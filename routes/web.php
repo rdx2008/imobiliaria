@@ -111,6 +111,8 @@ Route::prefix('app')->name('app.')->middleware(['auth', 'tenant', 'mfa'])->group
     Route::get('/imoveis/{property}', [PropertyController::class, 'show'])->name('properties.show');
     Route::get('/imoveis/{property}/editar', [PropertyController::class, 'edit'])->name('properties.edit');
     Route::patch('/imoveis/{property}', [PropertyController::class, 'update'])->name('properties.update');
+    // PATCH porque o botão envia o próprio formulário de edição (que já é PATCH).
+    Route::patch('/imoveis/{property}/descricao-ia', [PropertyController::class, 'describe'])->middleware('throttle:ai-text')->name('properties.describe');
     Route::post('/imoveis/{property}/situacao', [PropertyController::class, 'changeStatus'])->name('properties.status');
     Route::delete('/imoveis/{property}', [PropertyController::class, 'destroy'])
         ->middleware(['role:owner,manager', 'throttle:sensitive'])->name('properties.destroy');
