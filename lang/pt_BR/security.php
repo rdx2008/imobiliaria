@@ -19,6 +19,7 @@ return [
     'tenant.switched' => 'Troca de imobiliária',
     'access.no_active_membership' => 'Acesso negado sem vínculo ativo',
     'property.deleted' => 'Imóvel excluído',
+    'commission.rule_updated' => 'Regra de divisão de comissão alterada',
     'property.description_generated' => 'Descrição de imóvel gerada por IA',
     'property.document_uploaded' => 'Documento de imóvel enviado',
     'property.document_downloaded' => 'Documento de imóvel baixado',

@@ -3,6 +3,7 @@
 namespace App\Actions;
 
 use App\Enums\PropertyStatus;
+use App\Models\CommissionRule;
 use App\Models\CommissionSplit;
 use App\Models\Deal;
 use App\Models\Lead;
@@ -42,8 +43,7 @@ class DealWorkflow
         $deal->closed_at = now();
         $deal->save();
 
-        // Sem regra de divisão cadastrada: tudo com a imobiliária até a gestão definir.
-        $this->writeSplits($deal, [['role' => 'imobiliaria', 'user_id' => null, 'label' => null, 'percent' => '100.00']]);
+        $this->writeSplits($deal, $this->defaultSplits($lead, $property));
 
         return $deal;
     }
@@ -139,6 +139,39 @@ class DealWorkflow
 
             return $deal;
         });
+    }
+
+    /**
+     * Partes iniciais pela regra da imobiliária. A parte de quem não está ativo na
+     * equipe (ou de papel sem pessoa) vai para a imobiliária; ela fica sempre por último.
+     *
+     * @return list<array{role: string, user_id: ?int, label: ?string, percent: string}>
+     */
+    private function defaultSplits(Lead $lead, ?Property $property): array
+    {
+        $rule = CommissionRule::current();
+        $splits = [];
+        $agency = 10000;
+
+        foreach ([
+            'vendedor' => [$rule->seller_percent, $lead->assigned_user_id],
+            'captador' => [$rule->captor_percent, $property?->captured_by_user_id],
+        ] as $role => [$percent, $userId]) {
+            $hundredths = CommissionRule::hundredths($percent);
+
+            if ($hundredths <= 0 || ! $userId || ! TenantUser::where('user_id', $userId)->where('is_active', true)->exists()) {
+                continue;
+            }
+
+            $agency -= $hundredths;
+            $splits[] = ['role' => $role, 'user_id' => (int) $userId, 'label' => null, 'percent' => number_format($hundredths / 100, 2, '.', '')];
+        }
+
+        if ($agency > 0 || $splits === []) {
+            $splits[] = ['role' => 'imobiliaria', 'user_id' => null, 'label' => null, 'percent' => number_format(max($agency, 0) / 100, 2, '.', '')];
+        }
+
+        return $splits;
     }
 
     private function assertEditable(Deal $deal): void

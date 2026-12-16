@@ -74,6 +74,12 @@
                         <span class="nav-text">Funis e etapas</span>
                     </a>
                 </li>
+                <li class="{{ request()->routeIs('app.commission.*') ? 'mm-active' : '' }}">
+                    <a class="ai-icon" href="{{ route('app.commission.edit') }}">
+                        <i class="flaticon-381-percentage"></i>
+                        <span class="nav-text">Divisão de comissão</span>
+                    </a>
+                </li>
                 <li class="{{ request()->routeIs('app.distribution.*') ? 'mm-active' : '' }}">
                     <a class="ai-icon" href="{{ route('app.distribution.index') }}">
                         <i class="flaticon-381-repeat-1"></i>

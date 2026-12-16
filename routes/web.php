@@ -6,6 +6,7 @@ use App\Http\Controllers\App\AlertController;
 use App\Http\Controllers\App\InboxController;
 use App\Http\Controllers\App\WhatsAppSettingsController;
 use App\Http\Controllers\App\DashboardController;
+use App\Http\Controllers\App\CommissionRuleController;
 use App\Http\Controllers\App\DealController;
 use App\Http\Controllers\App\DistributionRuleController;
 use App\Http\Controllers\App\LeadController;
@@ -203,6 +204,9 @@ Route::prefix('app')->name('app.')->middleware(['auth', 'tenant', 'mfa'])->group
         Route::get('/gestao', [ManagementController::class, 'dashboard'])->name('management.dashboard');
         Route::get('/relatorios', [ManagementController::class, 'reports'])->name('reports.index');
         Route::get('/relatorios/exportar', [ManagementController::class, 'export'])->middleware('throttle:sensitive')->name('reports.export');
+
+        Route::get('/configuracoes/comissao', [CommissionRuleController::class, 'edit'])->name('commission.edit');
+        Route::patch('/configuracoes/comissao', [CommissionRuleController::class, 'update'])->middleware('throttle:sensitive')->name('commission.update');
 
         // Funis e etapas. Etapas resolvidas dentro do funil da URL: etapa de outro funil = 404.
         Route::get('/configuracoes/funis', [PipelineController::class, 'index'])->name('pipelines.index');
